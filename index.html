@@ -90,6 +90,7 @@
     .marco img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
     .chapa { position: absolute; top: -14px; right: -4px; background: var(--oro); color: var(--fondo); border: 2px solid var(--fondo); padding: 10px 14px; font-family: 'Archivo Black', sans-serif; text-transform: uppercase; font-size: 14px; animation: rebote 3.4s ease-in-out infinite; }
     .sello { position: absolute; left: -14px; bottom: -18px; width: 130px; height: 130px; animation: girar 16s linear infinite; }
+    .logo-3d { position: absolute; left: -22px; bottom: -26px; width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 3px solid var(--fondo); box-shadow: 0 10px 30px rgba(255,111,174,.35); background: #fbe3e8; }
     .burbuja-dato { position: absolute; left: -4px; top: 46%; background: rgba(29,18,25,.92); border: 1px solid var(--borde); padding: 12px 16px; font-size: 14px; animation: flotar 5s ease-in-out infinite; }
     .burbuja-dato strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 22px; color: var(--rosa-claro); }
 
@@ -246,12 +247,7 @@
           </div>
           <div class="chapa">Propuesta en 24 h</div>
           <div class="burbuja-dato"><strong>24/7</strong>tu chatbot atendiendo</div>
-          <svg class="sello" viewBox="0 0 120 120" role="img" aria-label="Yadira Digital, marketing con IA">
-            <defs><path id="circulo" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
-            <circle cx="60" cy="60" r="58" fill="#f6e9ef"/>
-            <text fill="#140c12" font-size="12.5" font-weight="700" letter-spacing="3" font-family="Inter, sans-serif"><textPath href="#circulo">YADIRA DIGITAL ✦ MARKETING CON IA ✦</textPath></text>
-            <circle cx="60" cy="60" r="16" fill="#ff6fae"/>
-          </svg>
+          <video class="logo-3d" id="logo3d" src="logo-3d.mp4" poster="logo-3d.jpg" autoplay muted loop playsinline aria-label="Logo de Yadira Digital en 3D girando"></video>
         </div>
       </div>
     </section>
@@ -487,6 +483,11 @@
         } catch (err) { clearTimeout(t); seguir(); }
       });
     })();
+  </script>
+  <script>
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var l3 = document.getElementById('logo3d'); if (l3) { l3.removeAttribute('autoplay'); l3.pause(); }
+    }
   </script>
 
 </body>
